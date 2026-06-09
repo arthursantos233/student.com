@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contra o Cyberbullying - Sua Loja</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --dark: #2d3436;
+            --light: #dfe6e9;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 50%, #fd79a8 100%);
+            --shadow: 0 20px 60px rgba(108, 92, 231, 0.3);
+            --text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Partículas flutuantes no fundo */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--secondary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Container principal */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            text-align: center;
+            animation: slideIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Logo / Ícone */
+        .logo-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            background: var(--gradient);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            box-shadow: 0 15px 40px rgba(108, 92, 231, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 33px;
+            background: var(--gradient);
+            opacity: 0.4;
+            filter: blur(15px);
+            z-index: -1;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Título */
+        .app-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .app-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Cards de estatísticas */
+        .stats-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 100px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 20px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            display: block;
+        }
+
+        .stat-number.gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.55);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Mensagem motivacional */
+        .message-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .message-text {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        /* Botão de denúncia */
+        .report-button {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(253, 121, 168, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+
+        .report-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(253, 121, 168, 0.6);
+            background: #ff6b9d;
+        }
+
+        .report-button:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 20px rgba(253, 121, 168, 0.4);
+        }
+
+        .report-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .report-button:hover::after {
+            opacity: 1;
+        }
+
+        /* Modal de denúncia */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: #1a1a2e;
+            border-radius: 25px;
+            padding: 35px 25px;
+            width: 90%;
+            max-width: 420px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            transform: translateY(30px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal h3 {
+            color: var(--white);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .modal textarea {
+            width: 100%;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            color: var(--white);
+            font-size: 0.95rem;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .modal textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-send,
+        .btn-cancel {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-send {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-send:hover {
+            background: #ff6b9d;
+        }
+
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Toast de confirmação */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #00b894;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            z-index: 200;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            box-shadow: 0 15px 40px rgba(0, 184, 148, 0.5);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Rodapé */
+        .footer-text {
+            margin-top: 25px;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-text span {
+            color: var(--accent);
+        }
+
+        /* Responsivo */
+        @media (max-width: 400px) {
+            .app-container {
+                padding: 30px 20px;
+                border-radius: 25px;
+            }
+            .app-title {
+                font-size: 1.7rem;
+            }
+            .logo-icon {
+                width: 75px;
+                height: 75px;
+                font-size: 38px;
+                border-radius: 22px;
+            }
+            .stats-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Partículas de fundo -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Container do App -->
+    <div class="app-container">
+        <!-- Ícone -->
+        <div class="logo-icon">🛡️</div>
+
+        <!-- Título -->
+        <h1 class="app-title">Contra o Cyberbullying</h1>
+        <p class="app-subtitle">Sua voz importa. Denuncie.</p>
+
+        <!-- Estatísticas -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <span class="stat-number gradient-text" id="reportsCount">12.4k</span>
+                <span class="stat-label">Denúncias</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">+85%</span>
+                <span class="stat-label">Casos Resolvidos</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number gradient-text">24h</span>
+                <span class="stat-label">Resposta Média</span>
+            </div>
+        </div>
+
+        <!-- Mensagem rotativa -->
+        <div class="message-box">
+            <p class="message-text" id="messageDisplay">
+                "O silêncio protege o agressor. A denúncia protege a vítima."
+            </p>
+        </div>
+
+        <!-- Botão principal -->
+        <button class="report-button" id="reportButton">
+            🚨 Denunciar Agora
+        </button>
+
+        <!-- Rodapé -->
+        <p class="footer-text">
+            Juntos por uma internet mais <span>segura</span> e <span>respeitosa</span>.
+        </p>
+    </div>
+
+    <!-- Modal de Denúncia -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h3>📝 Registrar Denúncia</h3>
+            <textarea id="reportText" placeholder="Descreva o ocorrido... (opcional)"></textarea>
+            <div class="modal-buttons">
+                <button class="btn-cancel" id="cancelButton">Cancelar</button>
+                <button class="btn-send" id="sendButton">Enviar Denúncia</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">✅ Denúncia registrada com sucesso!</div>
+
+    <script>
+        // === PARTÍCULAS DE FUNDO ===
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#6c5ce7', '#a29bfe', '#fd79a8', '#ffffff', '#00cec9'];
+
+            for (let i = 0; i < 35; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                const size = Math.random() * 8 + 3;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 12 + 10;
+
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.background = color;
+                particle.style.left = left + '%';
+                particle.style.animationDelay = delay + 's';
+                particle.style.animationDuration = duration + 's';
+
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // === MENSAGENS ROTATIVAS ===
+        const messages = [
+            "O silêncio protege o agressor. A denúncia protege a vítima.",
+            "Por trás de cada tela, existe um coração que merece respeito.",
+            "Cyberbullying não é brincadeira. É crime. Denuncie.",
+            "Sua coragem pode salvar alguém hoje. Não se cale.",
+            "Juntos somos mais fortes que qualquer hate.",
+            "Respeito online constrói um mundo offline melhor.",
+            "Não alimente o ódio. Alimente a empatia.",
+        ];
+
+        let messageIndex = 0;
+        const messageDisplay = document.getElementById('messageDisplay');
+
+        function rotateMessage() {
+            messageDisplay.style.opacity = '0';
+            messageDisplay.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                messageIndex = (messageIndex + 1) % messages.length;
+                messageDisplay.textContent = `"${messages[messageIndex]}"`;
+                messageDisplay.style.opacity = '1';
+                messageDisplay.style.transform = 'translateY(0)';
+            }, 400);
+        }
+
+        // Troca mensagem a cada 5 segundos
+        setInterval(rotateMessage, 5000);
+
+        // === CONTADOR DE DENÚNCIAS (Simulado) ===
+        let reportsCount = 12400;
+
+        function updateReportsCount() {
+            reportsCount += Math.floor(Math.random() * 3) + 1;
+            const formatted = reportsCount >= 1000 ?
+                (reportsCount / 1000).toFixed(1) + 'k' :
+                reportsCount.toString();
+            document.getElementById('reportsCount').textContent = formatted;
+        }
+
+        // Atualiza contador a cada 8 segundos
+        setInterval(updateReportsCount, 8000);
+
+        // === MODAL E DENÚNCIA ===
+        const modalOverlay = document.getElementById('modalOverlay');
+        const reportButton = document.getElementById('reportButton');
+        const cancelButton = document.getElementById('cancelButton');
+        const sendButton = document.getElementById('sendButton');
+        const reportText = document.getElementById('reportText');
+        const toast = document.getElementById('toast');
+
+        function openModal() {
+            modalOverlay.classList.add('active');
+            reportText.focus();
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            reportText.value = '';
+        }
+
+        function showToast() {
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function sendReport() {
+            // Simula envio
+            closeModal();
+            showToast();
+
+            // Incrementa contador local
+            reportsCount++;
+            document.getElementById('reportsCount').textContent =
+                reportsCount >= 1000 ?
+                (reportsCount / 1000).toFixed(1) + 'k' :
+                reportsCount.toString();
+
+            // Efeito de confete simples
+            createConfetti();
+        }
+
+        reportButton.addEventListener('click', openModal);
+        cancelButton.addEventListener('click', closeModal);
+        sendButton.addEventListener('click', sendReport);
+
+        // Fecha modal ao clicar fora
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+
+        // Tecla ESC fecha modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                closeModal();
+            }
+            if (e.key === 'Enter' && modalOverlay.classList.contains('active')) {
+                sendReport();
+            }
+        });
+
+        // === CONFETES SIMPLES NA DENÚNCIA ===
+        function createConfetti() {
+            const colors = ['#fd79a8', '#6c5ce7', '#00cec9', '#ffeaa7', '#ff6b6b', '#a29bfe'];
+            const container = document.body;
+
+            for (let i = 0; i < 40; i++) {
+                const confetti = document.createElement('div');
+                const size = Math.random() * 12 + 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const delay = Math.random() * 0.6;
+                const duration = Math.random() * 1.5 + 1.5;
+
+                confetti.style.cssText = `
+                            position: fixed;
+                            top: -30px;
+                            left: ${left}%;
+                            width: ${size}px;
+                            height: ${size * 0.6}px;
+                            background: ${color};
+                            border-radius: 3px;
+                            z-index: 300;
+                            pointer-events: none;
+                            animation: confettiFall ${duration}s ease-in ${delay}s forwards;
+                            opacity: 1;
+                        `;
+
+                container.appendChild(confetti);
+
+                // Remove após animação
+                setTimeout(() => {
+                    confetti.remove();
+                }, (duration + delay) * 1000 + 200);
+            }
+        }
+
+        // Adiciona keyframe dinâmico para confete
+        const confettiStyle = document.createElement('style');
+        confettiStyle.textContent = `
+                    @keyframes confettiFall {
+                        0% {
+                            transform: translateY(0) rotate(0deg) scale(1);
+                            opacity: 1;
+                        }
+                        80% {
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translateY(105vh) rotate(${Math.random() > 0.5 ? '720deg' : '-720deg'}) scale(0.3);
+                            opacity: 0;
+                        }
+                    }
+                `;
+        document.head.appendChild(confettiStyle);
+
+        // === EFEITO DE DIGITAÇÃO NO TÍTULO (apenas visual) ===
+        console.log('%c🛡️ Contra o Cyberbullying %c- App da Sua Loja',
+            'font-size: 18px; font-weight: bold; color: #a29bfe;',
+            'font-size: 12px; color: #fd79a8;');
+        console.log('%cJuntos por uma internet mais segura! 💜',
+            'font-size: 14px; color: #dfe6e9; font-style: italic;');
+    </script>
+</body>
+</html>
